@@ -10,3 +10,8 @@ resource "aws_instance" "bastion" {
     {Name= "${local.common_name_suffix}-bastion"}
   )
 }
+
+resource "aws_iam_instance_profile" "bastion" {
+  name = "bastion"
+  role = "BastionTerraformAdmin"
+}
