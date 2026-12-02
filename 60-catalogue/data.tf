@@ -10,6 +10,10 @@ data "aws_ssm_parameter" "bastion_sg_id" {
     name = "/${var.project_name}/${var.environment}/bastion_sg_id"
 }
 
+data "aws_ssm_parameter" "catalogue_sg_id" {
+    name = "/${var.project_name}/${var.environment}/catalogue_sg_id"
+}
+
 data "aws_ami" "joindevops" {
     owners           = ["973714476881"]
     most_recent      = true

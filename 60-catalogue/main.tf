@@ -23,14 +23,14 @@ resource "terraform_data" "catalogue"{
     }
     # terraform copies this file to mongodb server
     provisioner "file" {
-      source = "./bootstrap.sh"
-      destination = "/tmp/bootstrap.sh"
+      source = "./catalogue.sh"
+      destination = "/tmp/catalogue.sh"
     }
 
     provisioner "remote-exec" {
       inline = [ 
-        "chmod +x /tmp/bootstrap.sh",
-        "sudo sh /tmp/bootstrap.sh catalogue dev"
+        "chmod +x /tmp/catalogue.sh",
+        "sudo sh /tmp/catalogue.sh catalogue dev"
        ]
     }
 }
