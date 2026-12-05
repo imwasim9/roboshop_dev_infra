@@ -140,7 +140,7 @@ resource "terraform_data" "mysql"{
     }
     # terraform copies this file to mysql server
     provisioner "file" {
-      source = "./bootstrap.sh"
+      source = "bootstrap.sh"
       destination = "/tmp/bootstrap.sh"
     }
 
